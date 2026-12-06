@@ -3,7 +3,9 @@
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EtapeController;
 use App\Http\Controllers\ProducerProductController;
+use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TraceVerteController;
 use Illuminate\Support\Facades\Route;
@@ -61,6 +63,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/admin/users/{user}/suspension', [AdminUserController::class, 'toggleSuspension'])
         ->middleware('role:admin')
         ->name('admin.users.suspension');
+});
+
+Route::get('/produits', [ProduitController::class, 'index'])->name('produits.index');
+Route::get('/produits/{produit}', [ProduitController::class, 'show'])->name('produits.show');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/gestion/produits', [ProduitController::class, 'index'])->name('produits.manage');
+    Route::get('/gestion/produits/create', [ProduitController::class, 'create'])->name('produits.create');
+    Route::post('/gestion/produits', [ProduitController::class, 'store'])->name('produits.store');
+    Route::get('/gestion/produits/{produit}/edit', [ProduitController::class, 'edit'])->name('produits.edit');
+    Route::match(['put', 'patch'], '/gestion/produits/{produit}', [ProduitController::class, 'update'])->name('produits.update');
+    Route::delete('/gestion/produits/{produit}', [ProduitController::class, 'destroy'])->name('produits.destroy');
+
+    // Gestion imbriquée des étapes de traçabilité (shallow) et réordonnancement
+    Route::get('/etapes', [EtapeController::class, 'globalIndex'])
+        ->middleware('role:admin')
+        ->name('etapes.index');
+    Route::get('/etapes/create', [EtapeController::class, 'create'])->name('etapes.create');
+    Route::post('/etapes', [EtapeController::class, 'store'])->name('etapes.store');
+    Route::resource('produits.etapes', EtapeController::class)->shallow()->except(['show']);
+    Route::patch('/etapes/{etape}/move', [EtapeController::class, 'move'])->name('etapes.move');
+    Route::patch('/produits/{produit}/etapes/reorder', [EtapeController::class, 'reorder'])->name('produits.etapes.reorder');
 });
 
 Route::get('/', [TraceVerteController::class, 'index'])->name('home');

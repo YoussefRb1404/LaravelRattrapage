@@ -55,6 +55,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             ProductPassportSeeder::class,
+            ProduitSeeder::class,
         ]);
     }
 }

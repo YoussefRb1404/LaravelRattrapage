@@ -8,32 +8,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
+    @stack('head')
 </head>
-<body class="min-h-screen bg-surface-container-low text-on-surface font-body antialiased">
-    <header class="border-b border-surface-container bg-surface">
-        <div class="mx-auto flex h-20 max-w-[1280px] items-center justify-between px-6 lg:px-8">
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5" aria-label="Accueil TraceVerte">
-                <span class="h-9 w-9 rounded-full bg-primary-container"></span>
-                <span class="font-display text-[22px] font-bold text-forest-green">Trace<span class="text-primary">Verte</span></span>
-            </a>
+<body class="flex min-h-screen flex-col overflow-x-hidden bg-surface font-body text-on-surface antialiased">
+    <x-navbar />
 
-            <nav class="flex items-center gap-3 text-sm">
-                <a href="{{ route('profile.edit') }}" class="rounded-full px-4 py-2 font-semibold text-on-surface hover:bg-surface-container-low">Profil</a>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="rounded-full border border-outline-variant px-4 py-2 font-semibold text-on-surface hover:bg-surface-container-low">Déconnexion</button>
-                </form>
-            </nav>
-        </div>
-    </header>
-
-    <main class="mx-auto max-w-[1280px] px-6 py-10 lg:px-8">
+    <main class="flex-1 bg-surface-container-low">
         @if (session('status'))
-            <x-alert class="mb-6">{{ session('status') }}</x-alert>
+            <div class="mx-auto max-w-[1280px] px-6 pt-6 lg:px-8">
+                <x-alert>{{ session('status') }}</x-alert>
+            </div>
         @endif
 
         @yield('content')
     </main>
+
+    <x-footer />
 </body>
 </html>

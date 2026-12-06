@@ -204,6 +204,12 @@ export default function App({ initialProducts, initialSession }: AppProps) {
             >
               Scanner un produit
             </button>
+            <a
+              href="/produits"
+              className="font-label text-sm font-semibold text-on-surface-variant hover:text-forest-green transition-colors whitespace-nowrap shrink-0"
+            >
+              Produits
+            </a>
             <button
               type="button"
               onClick={() => openCatalogue('Tous')}
@@ -299,6 +305,13 @@ export default function App({ initialProducts, initialSession }: AppProps) {
             >
               Scanner un produit
             </button>
+            <a
+              href="/produits"
+              onClick={() => setMobileMenuOpen(false)}
+              className="font-label text-sm font-semibold text-on-surface-variant py-1.5"
+            >
+              Produits
+            </a>
             <button
               type="button"
               onClick={() => openCatalogue('Tous')}
@@ -1029,6 +1042,9 @@ export default function App({ initialProducts, initialSession }: AppProps) {
               <h3 className="font-label text-sm font-semibold text-pure-white">Plateforme</h3>
               <a href="#accueil" className="font-body text-[13px] text-mint hover:text-pure-white transition-colors">
                 Accueil
+              </a>
+              <a href="/produits" className="font-body text-[13px] text-mint hover:text-pure-white transition-colors">
+                Catalogue produits
               </a>
               <button
                 type="button"

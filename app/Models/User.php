@@ -8,6 +8,7 @@ use App\Notifications\CustomVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
@@ -91,6 +92,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function isProducerApproved(): bool
     {
         return $this->isProducteur() && $this->is_approved;
+    }
+
+    public function produits(): HasMany
+    {
+        return $this->hasMany(Produit::class, 'user_id');
     }
 
     public function sendEmailVerificationNotification(): void
