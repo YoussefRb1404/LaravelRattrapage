@@ -7,6 +7,45 @@
 @source "../**/*.vue";
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-forest-green: #1B4332;
+    --color-leaf-green: #2D6A4F;
+    --color-fresh-green: #52B788;
+    --color-mint: #B7E4C7;
+    --color-pale-green: #F0F7F2;
+    --color-pure-white: #FFFFFF;
+
+    --color-primary: #2D6A4F;
+    --color-on-primary: #FFFFFF;
+    --color-primary-container: #B7E4C7;
+    --color-on-primary-container: #1B4332;
+
+    --color-secondary: #52B788;
+    --color-on-secondary: #1B4232;
+    --color-secondary-container: #F0F7F2;
+    --color-on-secondary-container: #1B4332;
+
+    --color-surface: #FFFFFF;
+    --color-on-surface: #1B4332;
+    --color-surface-container-low: #F0F7F2;
+    --color-surface-container: #E3F2E8;
+    --color-surface-container-high: #D3EBDC;
+    --color-on-surface-variant: #3F6653;
+
+    --color-outline: #709A84;
+    --color-outline-variant: #B7E4C7;
+    --color-error: #BA1A1A;
+    --color-error-container: #FFEDEA;
+    --color-on-error-container: #690005;
+
+    --font-display: 'Poppins', sans-serif;
+    --font-headline: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-label: 'Inter', sans-serif;
+    --font-mono: 'Source Code Pro', monospace;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
 }

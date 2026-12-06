@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +23,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Blade::if('role', function (string ...$roles): bool {
+            /** @var User|null $user */
+            $user = Auth::user();
+
+            return $user ? $user->hasRole(...$roles) : false;
+        });
+
+        Gate::define('manage-product', function ($user, $product): bool {
+            return $user->isAdmin() || (int) $product->user_id === (int) $user->id;
+        });
+
+        Gate::define('approve-producer', fn ($user): bool => $user->isAdmin());
+        Gate::define('administer-users', fn ($user): bool => $user->isAdmin());
     }
 }

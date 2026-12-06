@@ -227,20 +227,41 @@ export default function App({ initialProducts, initialSession }: AppProps) {
 
           {/* Primary Action */}
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => setAuthModalOpen(true)}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-sm font-semibold shadow-sm hover:bg-forest-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors whitespace-nowrap shrink-0"
-            >
-              {session ? (
-                <>
+            {session ? (
+              <>
+                <a
+                  href={session.role === 'admin' ? '/admin/dashboard' : session.role === 'producteur' ? '/producteur/dashboard' : '/dashboard'}
+                  className="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-primary text-on-primary font-label text-sm font-semibold shadow-sm hover:bg-forest-green transition-colors whitespace-nowrap"
+                >
                   <User className="w-4 h-4" aria-hidden="true" />
                   <span className="max-w-[140px] truncate">{session.name}</span>
-                </>
-              ) : (
-                <span>Se connecter</span>
-              )}
-            </button>
+                </a>
+                <form method="POST" action="/logout">
+                  <input type="hidden" name="_token" value={document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? ''} />
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-outline-variant text-on-surface font-label text-sm font-semibold hover:bg-surface-container-low transition-colors whitespace-nowrap"
+                  >
+                    Déconnexion
+                  </button>
+                </form>
+              </>
+            ) : (
+              <>
+                <a
+                  href="/login"
+                  className="inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-outline-variant text-on-surface font-label text-sm font-semibold hover:bg-surface-container-low transition-colors whitespace-nowrap"
+                >
+                  Se connecter
+                </a>
+                <a
+                  href="/register"
+                  className="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-primary text-on-primary font-label text-sm font-semibold shadow-sm hover:bg-forest-green transition-colors whitespace-nowrap"
+                >
+                  S&apos;inscrire
+                </a>
+              </>
+            )}
 
             <button
               type="button"
@@ -292,6 +313,29 @@ export default function App({ initialProducts, initialSession }: AppProps) {
             >
               Certifications
             </a>
+            {session ? (
+              <>
+                <a
+                  href={session.role === 'admin' ? '/admin/dashboard' : session.role === 'producteur' ? '/producteur/dashboard' : '/dashboard'}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="font-label text-sm font-semibold text-primary py-1.5"
+                >
+                  {session.role === 'admin' ? 'Administration' : session.role === 'producteur' ? 'Espace producteur' : 'Mon tableau de bord'}
+                </a>
+                <a href="/profile" onClick={() => setMobileMenuOpen(false)} className="font-label text-sm font-semibold text-on-surface-variant py-1.5">
+                  Profil
+                </a>
+                <form method="POST" action="/logout">
+                  <input type="hidden" name="_token" value={document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? ''} />
+                  <button type="submit" className="font-label text-sm font-semibold text-error py-1.5">Déconnexion</button>
+                </form>
+              </>
+            ) : (
+              <>
+                <a href="/login" onClick={() => setMobileMenuOpen(false)} className="font-label text-sm font-semibold text-on-surface-variant py-1.5">Se connecter</a>
+                <a href="/register" onClick={() => setMobileMenuOpen(false)} className="font-label text-sm font-semibold text-primary py-1.5">Créer un compte</a>
+              </>
+            )}
             <a
               href="#anti-greenwashing"
               onClick={() => setMobileMenuOpen(false)}

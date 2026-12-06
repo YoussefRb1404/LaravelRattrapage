@@ -2,12 +2,14 @@
 
 namespace Database\Factories;
 
+use App\Enums\Role;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
+ * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
@@ -27,6 +29,9 @@ class UserFactory extends Factory
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
+            'role' => Role::Consommateur,
+            'is_approved' => true,
+            'is_suspended' => false,
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
@@ -35,6 +40,33 @@ class UserFactory extends Factory
     /**
      * Indicate that the model's email address should be unverified.
      */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => Role::Admin,
+        ]);
+    }
+
+    public function producteur(bool $approved = true): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => Role::Producteur,
+            'organization' => fake()->company(),
+            'location' => fake()->city(),
+            'is_approved' => $approved,
+        ]);
+    }
+
+    public function consommateur(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => Role::Consommateur,
+            'organization' => null,
+            'location' => null,
+            'is_approved' => true,
+        ]);
+    }
+
     public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [
