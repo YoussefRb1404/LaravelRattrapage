@@ -45,7 +45,7 @@
                         <span>Ajouter un produit</span>
                     </a>
                     <a href="{{ route('produits.manage') }}" class="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-5 py-3 font-label text-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-low">
-                        Gérer le catalogue
+                        Mes produits
                     </a>
                     <a href="{{ route('home') }}#scanner" class="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-5 py-3 font-label text-sm font-semibold text-primary transition-colors hover:bg-surface-container-low">
                         Déclarer un lot QR

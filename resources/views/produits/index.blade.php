@@ -107,13 +107,13 @@
                         <x-produit-card :produit="$produit" />
                     @endforeach
                 </div>
-                <div class="mt-10">{{ $produits->links() }}</div>
+                <x-pagination :paginator="$produits" class="mt-10" />
             @else
                 <div class="rounded-3xl border border-outline-variant bg-surface p-12 text-center shadow-[0_10px_30px_rgba(27,67,50,0.06)]">
                     <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-container-low text-primary">
                         <span class="material-symbols-outlined text-3xl" aria-hidden="true">eco</span>
                     </div>
-                    <h2 class="mt-4 font-headline text-xl font-bold text-on-surface">Aucun produit trouvé</h2>
+                    <h2 class="mt-4 font-headline text-xl font-bold text-on-surface">Aucun produit pour le moment</h2>
                     <p class="mt-2 text-sm text-on-surface-variant">Aucun produit ne correspond à vos critères pour le moment.</p>
                 </div>
             @endif

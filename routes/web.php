@@ -68,7 +68,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::get('/produits', [ProduitController::class, 'index'])->name('produits.index');
 Route::get('/produits/{produit}', [ProduitController::class, 'show'])->name('produits.show');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth', 'verified', 'role:admin,producteur'])->group(function () {
     Route::get('/gestion/produits', [ProduitController::class, 'index'])->name('produits.manage');
     Route::get('/gestion/produits/create', [ProduitController::class, 'create'])->name('produits.create');
     Route::post('/gestion/produits', [ProduitController::class, 'store'])->name('produits.store');

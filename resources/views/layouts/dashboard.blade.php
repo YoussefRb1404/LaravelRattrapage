@@ -21,6 +21,11 @@
                 <x-alert>{{ session('status') }}</x-alert>
             </div>
         @endif
+        @if (session('error'))
+            <div class="mx-auto max-w-[1280px] px-6 pt-6 lg:px-8">
+                <x-alert type="error">{{ session('error') }}</x-alert>
+            </div>
+        @endif
 
         @yield('content')
     </main>

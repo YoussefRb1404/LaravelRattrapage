@@ -50,6 +50,10 @@ class Produit extends Model
                 $produit->slug = Str::slug($produit->nom).'-'.Str::lower(Str::random(6));
             }
         });
+
+        static::deleting(function (Produit $produit): void {
+            $produit->etapes()->delete();
+        });
     }
 
     public function getRouteKeyName(): string

@@ -21,7 +21,7 @@ class EtapeController extends Controller
      */
     public function index(Produit $produit): View
     {
-        $this->ensureCanManageProduit(request()->user(), $produit);
+        $this->authorize('update', $produit);
 
         $etapes = EtapeTracabilite::query()
             ->join('produits', 'produits.id', '=', 'etapes_tracabilite.produit_id')
@@ -46,7 +46,7 @@ class EtapeController extends Controller
      */
     public function globalIndex(Request $request): View
     {
-        abort_unless($request->user()?->isAdmin(), 403);
+        $this->authorize('viewAny', EtapeTracabilite::class);
 
         $produitId = $request->integer('produit_id');
         $typeFilter = trim((string) $request->query('type', ''));
@@ -86,11 +86,7 @@ class EtapeController extends Controller
     public function create(Request $request, ?Produit $produit = null): View
     {
         $user = $request->user();
-        abort_unless($user && ($user->isAdmin() || $user->isProducerApproved()), 403);
-
-        if ($produit) {
-            $this->ensureCanManageProduit($user, $produit);
-        }
+        $this->authorize('create', [EtapeTracabilite::class, $produit]);
 
         $produits = $this->accessibleProduits($user);
         $selectedProduit = $produit
@@ -126,7 +122,7 @@ class EtapeController extends Controller
         $data = $request->validated();
         $targetProduit = Produit::query()->findOrFail($data['produit_id']);
 
-        $this->ensureCanManageProduit($request->user(), $targetProduit);
+        $this->authorize('create', [EtapeTracabilite::class, $targetProduit]);
 
         if (empty($data['ordre'])) {
             $data['ordre'] = ((int) EtapeTracabilite::query()
@@ -147,7 +143,7 @@ class EtapeController extends Controller
     public function edit(Request $request, EtapeTracabilite $etape): View
     {
         $etape->load('produit');
-        $this->ensureCanManageProduit($request->user(), $etape->produit);
+        $this->authorize('update', $etape);
 
         $produits = $this->accessibleProduits($request->user());
 
@@ -165,11 +161,11 @@ class EtapeController extends Controller
     public function update(UpdateEtapeRequest $request, EtapeTracabilite $etape): RedirectResponse
     {
         $etape->load('produit');
-        $this->ensureCanManageProduit($request->user(), $etape->produit);
+        $this->authorize('update', $etape);
 
         $data = $request->validated();
         $targetProduit = Produit::query()->findOrFail($data['produit_id']);
-        $this->ensureCanManageProduit($request->user(), $targetProduit);
+        $this->authorize('create', [EtapeTracabilite::class, $targetProduit]);
 
         $etape->update($data);
 
@@ -186,7 +182,7 @@ class EtapeController extends Controller
         $etape->load('produit');
         $produit = $etape->produit;
 
-        $this->ensureCanManageProduit($request->user(), $produit);
+        $this->authorize('delete', $etape);
 
         DB::transaction(function () use ($etape, $produit): void {
             $etape->delete();
@@ -206,7 +202,7 @@ class EtapeController extends Controller
         $etape->load('produit');
         $produit = $etape->produit;
 
-        $this->ensureCanManageProduit($request->user(), $produit);
+        $this->authorize('update', $etape);
 
         $direction = $request->validate([
             'direction' => ['required', 'in:up,down'],
@@ -238,7 +234,7 @@ class EtapeController extends Controller
      */
     public function reorder(Request $request, Produit $produit): JsonResponse
     {
-        $this->ensureCanManageProduit($request->user(), $produit);
+        $this->authorize('update', $produit);
 
         $validated = $request->validate([
             'ordres' => ['required', 'array', 'min:1'],
@@ -296,25 +292,5 @@ class EtapeController extends Controller
                 $item->update(['ordre' => $expected]);
             }
         }
-    }
-
-    /**
-     * Vérifie que l'utilisateur a le droit de gérer les étapes du produit donné.
-     */
-    private function ensureCanManageProduit(?User $user, Produit $produit): void
-    {
-        if (! $user) {
-            abort(403);
-        }
-
-        if ($user->isAdmin()) {
-            return;
-        }
-
-        if ($user->isProducerApproved() && (int) $produit->user_id === (int) $user->id) {
-            return;
-        }
-
-        abort(403);
     }
 }

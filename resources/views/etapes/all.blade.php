@@ -102,7 +102,7 @@
                         @endforelse
                     </tbody>
                 </table>
-                <div class="border-t border-surface-container px-6 py-4">{{ $etapes->links() }}</div>
+                <div class="border-t border-surface-container px-6 py-4"><x-pagination :paginator="$etapes" class="mt-0" /></div>
             </div>
         </div>
     </section>

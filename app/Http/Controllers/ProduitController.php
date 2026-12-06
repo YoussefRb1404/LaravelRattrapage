@@ -81,9 +81,7 @@ class ProduitController extends Controller
      */
     public function show(Produit $produit): View
     {
-        if ($produit->statut === 'brouillon' && ! $produit->deleted_at) {
-            $this->authorize('view', $produit);
-        }
+        $this->authorize('view', $produit);
 
         $produit->load(['user', 'etapes']);
 

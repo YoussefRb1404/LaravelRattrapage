@@ -18,14 +18,14 @@
                 <h1 class="mt-3 font-display text-3xl font-bold text-on-surface">Modifier l’étape</h1>
             </div>
 
-            @include('etapes._form', [
-                'etape' => $etape,
-                'produit' => $produit,
-                'produits' => $produits,
-                'types' => $types,
-                'action' => route('etapes.update', $etape),
-                'method' => 'PUT',
-            ])
+            <x-etape-form
+                :etape="$etape"
+                :produit="$produit"
+                :produits="$produits"
+                :types="$types"
+                :action="route('etapes.update', $etape)"
+                method="PUT"
+            />
         </div>
     </section>
 @endsection

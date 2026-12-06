@@ -26,16 +26,16 @@
                     </a>
                 </div>
             @else
-                @include('etapes._form', [
-                    'etape' => null,
-                    'produit' => $produit,
-                    'produits' => $produits,
-                    'types' => $types,
-                    'defaultOrdre' => $defaultOrdre,
-                    'nextOrderByProduit' => $nextOrderByProduit,
-                    'action' => $produit ? route('produits.etapes.store', $produit) : route('etapes.store'),
-                    'method' => 'POST',
-                ])
+                <x-etape-form
+                    :etape="null"
+                    :produit="$produit"
+                    :produits="$produits"
+                    :types="$types"
+                    :default-ordre="$defaultOrdre"
+                    :next-order-by-produit="$nextOrderByProduit"
+                    :action="$produit ? route('produits.etapes.store', $produit) : route('etapes.store')"
+                    method="POST"
+                />
             @endif
         </div>
     </section>
