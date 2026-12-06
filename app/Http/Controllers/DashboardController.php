@@ -6,6 +6,7 @@ use App\Models\EtapeTracabilite;
 use App\Models\ProductPassport;
 use App\Models\Produit;
 use App\Models\User;
+use App\Services\StatistiquesService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -37,7 +38,7 @@ class DashboardController extends Controller
         ]);
     }
 
-    public function producer(Request $request): View
+    public function producer(Request $request, StatistiquesService $statistiquesService): View
     {
         $user = $request->user();
 
@@ -51,10 +52,11 @@ class DashboardController extends Controller
             'approved' => $user->isProducerApproved(),
             'catalogueProduits' => $user->produits()->latest()->take(6)->get(),
             'catalogueCount' => $user->produits()->count(),
+            'stats' => $statistiquesService->obtenirPour($user),
         ]);
     }
 
-    public function admin(Request $request): View
+    public function admin(Request $request, StatistiquesService $statistiquesService): View
     {
         $role = trim((string) $request->query('role', ''));
         $search = trim((string) $request->query('q', ''));
@@ -179,6 +181,7 @@ class DashboardController extends Controller
             'stageCounts' => $stageCounts,
             'lots' => $lots->take(10),
             'allLotsCount' => $totalLotsCount,
+            'stats' => $statistiquesService->obtenirPour(null),
         ]);
     }
 }

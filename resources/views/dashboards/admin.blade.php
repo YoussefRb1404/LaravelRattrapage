@@ -49,6 +49,11 @@
         </article>
     </section>
 
+    {{-- Statistiques Chart.js --}}
+    @if (isset($stats))
+        <x-stats-charts :stats="$stats" :is-admin="true" />
+    @endif
+
     {{-- VINE PIPELINE SUMMARY --}}
     <section id="lots" class="rounded-xl border border-outline-variant bg-surface p-6 shadow-[0_8px_24px_rgba(27,67,50,0.05)]">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">

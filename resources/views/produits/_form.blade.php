@@ -46,10 +46,33 @@
         </div>
 
         <div class="sm:col-span-2">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
                 <x-label for="description" value="Description" />
                 <span id="produit-description-counter" class="font-mono text-xs text-on-surface-variant">0 / 2000</span>
             </div>
+            <div class="mt-2 flex flex-wrap items-center gap-2 rounded-2xl border border-outline-variant bg-surface-container-low p-3">
+                <input
+                    type="text"
+                    id="ia-mots-cles"
+                    maxlength="150"
+                    placeholder="3 mots-clés (ex. bio, pressée à froid, Sfax)"
+                    class="min-w-[200px] flex-1 rounded-full border border-outline-variant bg-surface px-3.5 py-2 text-xs text-on-surface focus:border-primary focus:outline-none"
+                >
+                <select id="ia-langue" class="rounded-full border border-outline-variant bg-surface px-3 py-2 text-xs text-on-surface">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                    <option value="ar">AR</option>
+                </select>
+                <button
+                    type="button"
+                    id="btn-generer-description"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-label text-xs font-semibold text-on-primary transition-colors hover:bg-forest-green"
+                >
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">auto_awesome</span>
+                    <span>Générer une description</span>
+                </button>
+            </div>
+            <p id="ia-description-feedback" class="mt-1 hidden text-xs text-error"></p>
             <textarea
                 id="description"
                 name="description"
@@ -174,6 +197,43 @@
             };
             desc.addEventListener('input', updateCounter);
             updateCounter();
+        }
+
+        const btnIa = document.getElementById('btn-generer-description');
+        const motsClesInput = document.getElementById('ia-mots-cles');
+        const langueSelect = document.getElementById('ia-langue');
+        const nomInput = document.getElementById('nom');
+        const iaFeedback = document.getElementById('ia-description-feedback');
+        if (btnIa && desc && nomInput && motsClesInput && langueSelect && iaFeedback) {
+            const csrf = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+            btnIa.addEventListener('click', async () => {
+                iaFeedback.classList.add('hidden');
+                btnIa.disabled = true;
+                try {
+                    const res = await fetch('{{ route('produits.generer-description') }}', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+                        body: JSON.stringify({
+                            nom: nomInput.value,
+                            mots_cles: motsClesInput.value,
+                            langue: langueSelect.value,
+                        }),
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        iaFeedback.textContent = data.message ?? 'Impossible de générer la description.';
+                        iaFeedback.classList.remove('hidden');
+                        return;
+                    }
+                    desc.value = data.description ?? '';
+                    desc.dispatchEvent(new Event('input'));
+                } catch {
+                    iaFeedback.textContent = 'Erreur réseau lors de la génération.';
+                    iaFeedback.classList.remove('hidden');
+                } finally {
+                    btnIa.disabled = false;
+                }
+            });
         }
 
         const fileInput = document.getElementById('image');

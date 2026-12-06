@@ -87,6 +87,19 @@
             <x-input-error :messages="$errors->get('lieu')" />
         </div>
 
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <x-label for="latitude" value="Latitude (optionnel)" />
+                <x-input id="latitude" name="latitude" type="number" step="0.000001" min="-90" max="90" value="{{ old('latitude', $etape?->latitude) }}" :invalid="$errors->has('latitude')" class="mt-2 font-mono" />
+                <x-input-error :messages="$errors->get('latitude')" />
+            </div>
+            <div>
+                <x-label for="longitude" value="Longitude (optionnel)" />
+                <x-input id="longitude" name="longitude" type="number" step="0.000001" min="-180" max="180" value="{{ old('longitude', $etape?->longitude) }}" :invalid="$errors->has('longitude')" class="mt-2 font-mono" />
+                <x-input-error :messages="$errors->get('longitude')" />
+            </div>
+        </div>
+
         <div>
             <x-label for="date_etape" value="Date de l'étape" />
             <x-input id="date_etape" name="date_etape" type="date" min="2000-01-01" max="{{ now()->toDateString() }}" value="{{ old('date_etape', $etape?->date_etape?->format('Y-m-d')) }}" required :invalid="$errors->has('date_etape')" class="mt-2" />

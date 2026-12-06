@@ -15,6 +15,10 @@
             </div>
         @endif
 
+        <div class="absolute top-3 left-3">
+            <x-eco-badge :grade="$produit->eco_grade" />
+        </div>
+
         <div class="absolute top-3 right-3 flex items-center gap-2">
             @if ($isManaging)
                 <span class="rounded-full px-3 py-1 font-label text-xs font-semibold {{ $produit->statut === 'publie' ? 'bg-primary text-on-primary' : 'bg-surface text-on-surface-variant border border-outline-variant' }}">

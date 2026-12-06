@@ -39,6 +39,8 @@ class UpdateEtapeRequest extends FormRequest
             'description' => $this->input('description') !== null ? trim((string) $this->input('description')) : null,
             'distance_km' => $toDecimal($this->input('distance_km')),
             'co2_kg' => $toDecimal($this->input('co2_kg')),
+            'latitude' => $toDecimal($this->input('latitude')),
+            'longitude' => $toDecimal($this->input('longitude')),
         ]);
     }
 
@@ -63,6 +65,8 @@ class UpdateEtapeRequest extends FormRequest
             ],
             'type' => ['required', Rule::enum(TypeEtape::class)],
             'lieu' => ['required', 'string', 'min:2', 'max:150'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
             'date_etape' => [
                 'required',
                 'date',

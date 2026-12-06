@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
@@ -74,6 +75,11 @@ class Produit extends Model
     public function etapes(): HasMany
     {
         return $this->hasMany(EtapeTracabilite::class, 'produit_id')->orderBy('ordre');
+    }
+
+    public function analyseGreenwashing(): HasOne
+    {
+        return $this->hasOne(AnalyseGreenwashing::class, 'produit_id')->latestOfMany('analyse_le');
     }
 
     public function getEmpreinteTotaleAttribute(): float

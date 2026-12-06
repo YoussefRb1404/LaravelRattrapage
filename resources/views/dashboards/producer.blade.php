@@ -92,6 +92,11 @@
             </article>
         </div>
 
+        {{-- Statistiques Chart.js --}}
+        @if (isset($stats))
+            <x-stats-charts :stats="$stats" :is-admin="false" />
+        @endif
+
         {{-- Lots Passeports Table --}}
         <section class="overflow-hidden rounded-3xl border border-outline-variant bg-surface shadow-[0_10px_30px_rgba(27,67,50,0.06)]">
             <div class="flex flex-wrap items-center justify-between gap-4 border-b border-surface-container px-6 py-5">

@@ -100,6 +100,17 @@ class UpdateProduitRequest extends FormRequest
                         'Un produit ne peut passer au statut publié que s’il possède au moins une étape de traçabilité.'
                     );
                 }
+
+                if (
+                    $this->input('statut') === 'publie'
+                    && ! $this->user()?->isAdmin()
+                    && $produit?->analyseGreenwashing?->niveau === 'eleve'
+                ) {
+                    $validator->errors()->add(
+                        'statut',
+                        'Ce produit présente un risque élevé de greenwashing et nécessite une validation administrateur avant publication.'
+                    );
+                }
             },
         ];
     }

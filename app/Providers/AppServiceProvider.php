@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\EtapeTracabilite;
 use App\Models\Produit;
 use App\Models\User;
+use App\Observers\EtapeTracabiliteObserver;
 use App\Policies\EtapePolicy;
 use App\Policies\ProduitPolicy;
 use Illuminate\Support\Facades\Auth;
@@ -29,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(Produit::class, ProduitPolicy::class);
         Gate::policy(EtapeTracabilite::class, EtapePolicy::class);
+        EtapeTracabilite::observe(EtapeTracabiliteObserver::class);
         Blade::if('role', function (string ...$roles): bool {
             /** @var User|null $user */
             $user = Auth::user();

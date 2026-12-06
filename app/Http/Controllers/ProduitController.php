@@ -3,9 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Enums\LabelProduit;
+use App\Exceptions\IaIndisponibleException;
+use App\Http\Requests\GenererDescriptionRequest;
 use App\Http\Requests\StoreProduitRequest;
 use App\Http\Requests\UpdateProduitRequest;
 use App\Models\Produit;
+use App\Services\IaService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -135,5 +139,33 @@ class ProduitController extends Controller
 
         return redirect()->route('produits.index')
             ->with('status', 'Produit supprimé.');
+    }
+
+    /**
+     * Génère une proposition de description produit (60-100 mots) via Gemini sans l'enregistrer.
+     */
+    public function genererDescription(GenererDescriptionRequest $request, IaService $iaService): JsonResponse
+    {
+        $data = $request->validated();
+        $langueLabel = match ($data['langue']) {
+            'en' => 'anglais',
+            'ar' => 'arabe',
+            default => 'français',
+        };
+
+        $systeme = "Tu es un rédacteur agricole pour TraceVerte. Rédige une description honnête, factuelle et sans greenwashing de 60 à 100 mots en {$langueLabel}. Retourne uniquement le texte de la description.";
+        $prompt = "Produit : {$data['nom']}\nMots-clés : {$data['mots_cles']}";
+
+        try {
+            $description = $iaService->generer($systeme, $prompt, 300);
+
+            return response()->json([
+                'description' => $description,
+            ]);
+        } catch (IaIndisponibleException $e) {
+            return response()->json([
+                'message' => $e->getMessage(),
+            ], 503);
+        }
     }
 }

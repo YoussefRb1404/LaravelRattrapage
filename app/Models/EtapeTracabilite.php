@@ -20,6 +20,8 @@ class EtapeTracabilite extends Model
         'ordre',
         'type',
         'lieu',
+        'latitude',
+        'longitude',
         'date_etape',
         'acteur',
         'description',
@@ -34,6 +36,8 @@ class EtapeTracabilite extends Model
             'type' => TypeEtape::class,
             'distance_km' => 'decimal:2',
             'co2_kg' => 'decimal:2',
+            'latitude' => 'float',
+            'longitude' => 'float',
         ];
     }
 
