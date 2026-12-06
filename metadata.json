@@ -1,0 +1,10 @@
+{
+  "name": "TraceVerte",
+  "description": "Sachez enfin ce qu'il y a dans votre assiette — plateforme indépendante de traçabilité alimentaire de la ferme à l'assiette, empreinte carbone mesurée et certifications auditées.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

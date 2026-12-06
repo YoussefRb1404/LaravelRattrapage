@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-green: #1B4332;
+  --color-leaf-green: #2D6A4F;
+  --color-fresh-green: #52B788;
+  --color-mint: #B7E4C7;
+  --color-pale-green: #F0F7F2;
+  --color-pure-white: #FFFFFF;
+
+  --color-primary: #2D6A4F;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #B7E4C7;
+  --color-on-primary-container: #1B4332;
+
+  --color-secondary: #52B788;
+  --color-on-secondary: #1B4232;
+  --color-secondary-container: #F0F7F2;
+  --color-on-secondary-container: #1B4332;
+
+  --color-surface: #FFFFFF;
+  --color-on-surface: #1B4332;
+  --color-surface-container-low: #F0F7F2;
+  --color-surface-container: #E3F2E8;
+  --color-surface-container-high: #D3EBDC;
+  --color-on-surface-variant: #3F6653;
+
+  --color-outline: #709A84;
+  --color-outline-variant: #B7E4C7;
+
+  --color-success: #2D6A4F;
+  --color-on-success: #FFFFFF;
+  --color-warning: #9A5B13;
+  --color-on-warning: #FFFFFF;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFEDEA;
+  --color-on-error-container: #690005;
+
+  --font-display: "Poppins", sans-serif;
+  --font-headline: "Poppins", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --spacing-page-margin: 32px;
+  --spacing-section-md: 64px;
+  --spacing-section-lg: 96px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes vineDraw {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scanSweep {
+  0%, 100% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(180px);
+  }
+}
+
+.vine-animated {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 0;
+  animation: vineDraw 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.scan-sweep {
+  animation: scanSweep 2.2s ease-in-out infinite;
+}
