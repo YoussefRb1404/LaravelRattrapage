@@ -3,7 +3,7 @@
 @section('content')
     <div class="mb-6">
         <h1 class="font-headline text-2xl font-bold text-on-surface">Double authentification</h1>
-        <p id="otp-copy" class="mt-1 text-sm text-on-surface-variant">Saisissez le code fourni par votre application d'authentification.</p>
+        <p id="otp-copy" class="mt-1 text-sm text-on-surface-variant">Saisissez le code à 6 chiffres envoyé à votre adresse e-mail.</p>
         <p id="recovery-copy" class="mt-1 hidden text-sm text-on-surface-variant">Saisissez l'un de vos codes de récupération.</p>
     </div>
 

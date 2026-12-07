@@ -147,15 +147,9 @@
                         <x-button>Activer la double authentification</x-button>
                     </form>
                 @elseif ($twoFactorPending)
-                    <p class="mt-4 text-sm leading-6 text-on-surface-variant">Scannez le QR code, puis confirmez avec un code à 6 chiffres.</p>
-
-                    <div id="two-factor-data" data-qr-url="{{ route('two-factor.qr-code') }}" data-secret-url="{{ route('two-factor.secret-key') }}" class="mt-4 flex flex-col items-center gap-4 rounded-2xl border border-outline-variant bg-surface-container-low p-4">
-                        <div id="two-factor-qr" class="flex min-h-48 items-center justify-center"></div>
-                        <div class="w-full text-center">
-                            <p class="text-xs text-on-surface-variant">Clé secrète</p>
-                            <code id="two-factor-secret" class="mt-1 block break-all rounded-lg bg-surface px-3 py-2 font-mono text-xs text-primary"></code>
-                        </div>
-                    </div>
+                    <p class="mt-4 text-sm leading-6 text-on-surface-variant">
+                        Un code de vérification à 6 chiffres a été envoyé à votre adresse e-mail (<span class="font-semibold text-on-surface">{{ $user->email }}</span>). Saisissez-le ci-dessous pour confirmer l’activation.
+                    </p>
 
                     <form method="POST" action="{{ route('two-factor.confirm') }}" class="mt-4 space-y-4">
                         @csrf
